@@ -1,6 +1,6 @@
 # CLAUDE.md — Ripple website
 
-Public product website for **Ripple - Habit Tracker** (Free & Pro), served by GitHub Pages from `main` at **https://mr-who-root.github.io/Ripple-Website/**. Static HTML/CSS/JS with no build step; pushing to `main` publishes in about a minute.
+Public product website for **Ripple - Habit Tracker**: one app, free with ads, with **Ripple Pro** as an in-app purchase (monthly, yearly or lifetime; the separate Pro app was retired on 2026-11-14). Served by GitHub Pages from `main` at **https://mr-who-root.github.io/Ripple-Website/**. Static HTML/CSS/JS with no build step; pushing to `main` publishes in about a minute.
 
 The workspace-level `../CLAUDE.md` has the facts about both editions and the **standing rule**: whenever a user-facing feature changes in `../PRO` or `../FREE`, update this site in the same piece of work and push it.
 
@@ -22,26 +22,25 @@ Light: bg `#F4F3EE`, surface `#FFFFFF`, surface-2 `#EBEAE5`, border `#E2E1DC`, t
 
 ## Sections in `index.html` (in order) and what to edit
 
-1. **Hero** (`.hero`): tagline "Small actions. Massive impact." (from About), Play buttons, stat strip (1 tap / 86 achievements / 22 card styles / 0 accounts), two phone mock-ups (`home.webp` front, `insights.webp` back).
+1. **Hero** (`.hero`): tagline "Small actions. Massive impact." (from About), Play button, stat strip (1 tap / 86 achievements / 22 card styles / 0 accounts), two phone mock-ups (`home.webp` front, `insights.webp` back).
 2. **How it works** (`#how`): three steps.
-3. **Features** (`#features`): one `<article class="feature">` per feature (keep the count a multiple of 3 so the grid has no orphan). Tag it `<span class="tag tag-both">Free &amp; Pro</span>` or `<span class="tag tag-pro">Pro</span>`. If Free can get it with a rewarded ad, add `<p class="free-note">…</p>` saying how. Icon tint: `style="--c:#HEX"`.
+3. **Features** (`#features`): one `<article class="feature">` per feature (keep the count a multiple of 3 so the grid has no orphan). Tag it `<span class="tag tag-both">Free &amp; Pro</span>` (everyone has it) or `<span class="tag tag-pro">Pro</span>` (unlocked by Ripple Pro). If Free can get it with a rewarded ad, add `<p class="free-note">…</p>` saying how. Icon tint: `style="--c:#HEX"`.
 4. **Screenshots** (`#screenshots`): `<figure class="shot">` items in a horizontal scroller. Give each an `alt` and a caption; add `<span class="tag tag-free">Free</span>` for Free-only screens.
-5. **Free vs Pro** (`#compare`, plan cards have `id="get"`): must match `../FREE/lib/services/free_limits.dart` and the `RewardGate` call sites (`../FREE/lib/widgets/reward_gate.dart`). Use `.yes` / `.no` spans and `.note` for small print.
+5. **Free vs Pro** (`#compare`, plan cards have `id="get"`): the free app and in-app Ripple Pro. Never print prices: Play sets them per country. Must match `../FREE/lib/services/free_limits.dart` and the `RewardGate` call sites (`../FREE/lib/widgets/reward_gate.dart`). Use `.yes` / `.no` spans and `.note` for small print.
 6. **Privacy** (`#privacy`): four summary cards and a link to the policy. Only claims true for both apps. "No analytics SDK" is true today (no Firebase etc.); if one is ever added, change this card and the policy.
 7. **FAQ** (`#faq`): `<details>` items grouped by `.faq-group`, mirroring the in-app Help (`../PRO/lib/screens/help_screen.dart`, `../FREE/lib/screens/help_screen.dart`) plus a "Free & Pro" group.
 8. **Final CTA** (`.cta-band`) and **footer** (Google and film-theme disclaimers).
 
 ## Pending Play links (`STORE-PENDING`)
 
-Neither edition is public on Google Play yet (both returned 404 on 2026-10-06). Every store button is a dashed `<span class="btn … is-pending">` preceded by a `<!-- STORE-PENDING … -->` comment holding the real `<a>` to paste in. There are three per edition (hero, plan card, final CTA). When an edition goes live:
+Ripple isn't public on Google Play yet (404 on 2026-12-01). Every store button is a dashed `<span class="btn … is-pending">` preceded by a `<!-- STORE-PENDING … -->` comment holding the real `<a>` to paste in. There are four (hero, both plan cards, final CTA); the Pro card's link goes to the same app ("Get Ripple, then go Pro"). When it goes live:
 
 ```
 curl -s -o /dev/null -w "%{http_code}\n" "https://play.google.com/store/apps/details?id=com.ripple.app.ripple.free"
-curl -s -o /dev/null -w "%{http_code}\n" "https://play.google.com/store/apps/details?id=com.ripple.app.ripple.pro"
 grep -n "STORE-PENDING" index.html
 ```
 
-When it returns 200, replace that edition's spans with the `<a>` from the comment, delete the comment, and also point the header "Get Ripple" button at the live listing if you like. Update the CTA band text ("coming to Google Play") once both are live.
+When it returns 200, replace the spans with the `<a>` from each comment, delete the comments, and also point the header "Get Ripple" button at the live listing if you like. Update the CTA band text ("coming to Google Play").
 
 ## Checking changes
 
@@ -57,4 +56,4 @@ Render with headless Chrome before pushing, in both themes and at phone width:
 
 ## Screenshots
 
-See "Screenshots" in `../CLAUDE.md`: adb demo mode, navigate only, check for personal data, export 620 px WebP into `assets/screens/`. Current set (2026-10-06, demo data, dark theme): `home`, `habit-detail`, `insights`, `card-styles`, `achievements`, `wrapped`, `challenges`, `widgets`, `focus`, `buddies`, `explore` (Pro) and `free-home`, `free-unlock` (Free, debug build with Google test ads).
+See "Screenshots" in `../CLAUDE.md`: adb demo mode, navigate only, check for personal data, export 620 px WebP into `assets/screens/`. Current set (2026-10-06, demo data, dark theme): `home`, `habit-detail`, `insights`, `card-styles`, `achievements`, `wrapped`, `challenges`, `widgets`, `focus` (from the old Pro app) and `free-home`, `free-unlock` (debug build with Google test ads). `buddies` and `explore` were removed on 2026-12-01 with Accountability Buddies.
