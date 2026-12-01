@@ -384,7 +384,6 @@ p { margin: 0 0 1em; }
 .perm-table th { color: var(--text); font-weight: 700; }
 .perm-table thead th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); }
 .perm-wrap { overflow-x: auto; }
-.perm-table td:nth-child(2) { white-space: nowrap; }
 @media (max-width: 600px) {
   .perm-table thead { display: none; }
   .perm-table, .perm-table tbody, .perm-table tr, .perm-table td, .perm-table th { display: block; width: 100%; }
